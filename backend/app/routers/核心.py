@@ -81,6 +81,25 @@ def 列拆():
     return rows
 
 
+@api.get("/桥封印批")
+def 桥批():
+    """桥封印徽与拆缆账行数同源，桥盘台/拆缆账/挂缆单同批。"""
+    c = 连接()
+    try:
+        return 桥纽栈.桥封印批(c)
+    finally:
+        c.close()
+
+
+@api.get("/拆桥票")
+def 列票():
+    c = 连接()
+    try:
+        return 桥纽栈.列拆桥票(c)
+    finally:
+        c.close()
+
+
 @api.get("/桥纽核")
 def 核():
     c = 连接()
@@ -181,6 +200,63 @@ def 一试(body: 试体):
     c = 连接()
     try:
         return 桥纽栈.通断一试(c, body.源口, body.目标口)
+    except 桥纽栈.桥纽异常 as e:
+        raise HTTPException(400, str(e)) from e
+    finally:
+        c.close()
+
+
+class 拆桥体(BaseModel):
+    拆桥键: str
+    桥号: str
+    缆号: str = ""
+    强拆键: str = ""
+    注入: str = ""
+
+
+@api.post("/拆桥提交")
+def 拆桥(body: 拆桥体):
+    """拆桥键与强拆键拆开可同窗；注入 桥半/账半 拉起半截残态。"""
+    c = 连接()
+    try:
+        return 桥纽栈.拆桥提交(
+            c, body.拆桥键, body.桥号, body.缆号, body.强拆键, body.注入
+        )
+    except 桥纽栈.桥纽异常 as e:
+        raise HTTPException(400, str(e)) from e
+    finally:
+        c.close()
+
+
+class 同窗强拆体(BaseModel):
+    强拆键: str
+    拆桥键: str
+
+
+@api.post("/同窗强拆")
+def 强拆同窗(body: 同窗强拆体):
+    """强拆挂缆从拆缆账侧切入同窗，只成一侧当场红（拆桥拆交错）。"""
+    c = 连接()
+    try:
+        return 桥纽栈.同窗强拆(c, body.强拆键, body.拆桥键)
+    except 桥纽栈.桥纽异常 as e:
+        raise HTTPException(400, str(e)) from e
+    finally:
+        c.close()
+
+
+class 收口体(BaseModel):
+    拆桥键: str
+    通道: str
+    强拆键: str = ""
+
+
+@api.post("/同窗收口")
+def 收口(body: 收口体):
+    """收口权威唯一通道：桥派生账 / 账回写桥 / 回滚。"""
+    c = 连接()
+    try:
+        return 桥纽栈.同窗收口(c, body.拆桥键, body.通道, body.强拆键)
     except 桥纽栈.桥纽异常 as e:
         raise HTTPException(400, str(e)) from e
     finally:

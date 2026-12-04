@@ -26,6 +26,35 @@ export default function 桥纽核() {
               <div className="项" key={k}><span>{k}</span><b>{v}</b></div>
             ))}
           </div>
+          {核.桥批?.length > 0 && (
+            <>
+              <h2 style={{ marginTop: 16 }}>桥封印批（徽与拆缆账行同源）</h2>
+              <div className="表壳">
+                <table>
+                  <thead><tr>
+                    <th>桥封印徽</th><th>桥号</th><th>拆账行</th>
+                    <th>在挂缆</th><th>卸缆</th><th>半截票</th>
+                  </tr></thead>
+                  <tbody>
+                    {核.桥批.map((b) => (
+                      <tr key={b.桥号}>
+                        <td>
+                          <span className={b.桥态 === "封" ? "徽 绿" : "徽 灰"}>
+                            {b.桥态 === "封" ? "封" : "开"}
+                          </span>
+                        </td>
+                        <td>{b.桥号}</td>
+                        <td>{b.拆账行}</td>
+                        <td>{b.在挂缆}</td>
+                        <td>{b.卸缆}</td>
+                        <td>{b.半截票 ? <span className="徽 红">{b.半截票}</span> : 0}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )}
         </>
       )}
     </div>

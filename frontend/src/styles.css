@@ -137,3 +137,28 @@ th { background: #eef3f9; color: var(--次); font-weight: 600; }
   .坞导 a { border-right: 0; border-bottom: 3px solid transparent; white-space: nowrap; }
   .坞导 a.亮 { border-bottom-color: var(--洋红); }
 }
+
+/* 同窗收口：封印徽/半截徽，红=只成一侧当场红，绿=合法终态 */
+.徽 {
+  display: inline-block;
+  min-width: 30px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.08em;
+}
+.徽.红 { background: rgba(214, 64, 143, 0.14); color: var(--洋红); border: 1px solid var(--洋红); }
+.徽.绿 { background: rgba(26, 122, 76, 0.12); color: #1a7a4c; border: 1px solid #1a7a4c; }
+.徽.灰 { background: #e6ebf3; color: var(--次); border: 1px solid var(--线); }
+.钮行 label { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--次); }
+.钮行 input, .钮行 select {
+  padding: 7px 9px;
+  border: 1px solid var(--线);
+  border-radius: 6px;
+  font-size: 13px;
+  min-width: 120px;
+  background: #fff;
+  color: var(--墨);
+}
